@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Suite for SMBs</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}:root{--p:#667eea;--s:#764ba2;--g:#10b981;--w:#f59e0b;--r:#ef4444;--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8;--b:#334155}body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+    .auth-container{max-width:450px;margin:80px auto;padding:20px}.auth-card{background:var(--c);border-radius:20px;padding:40px;box-shadow:0 25px 80px rgba(0,0,0,.4)}.auth-card h1{font-size:1.6rem;margin-bottom:8px;text-align:center;background:linear-gradient(135deg,var(--p),var(--s));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.auth-card .subtitle{text-align:center;color:var(--m);margin-bottom:32px}.industry-select{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.industry-btn{padding:10px 8px;background:var(--bg);border:2px solid var(--b);border-radius:8px;color:var(--m);cursor:pointer;font-size:.8rem;transition:all .2s}.industry-btn:hover,.industry-btn.active{border-color:var(--p);color:var(--t);background:rgba(102,126,234,.1)}.form-group{margin-bottom:16px}.form-group label{display:block;margin-bottom:6px;font-size:.9rem;color:var(--m)}.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font-size:1rem}.btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--p),var(--s));border:none;border-radius:10px;color:#fff;font-size:1rem;cursor:pointer;font-weight:600}.btn:hover{opacity:.95}.btn-outline{background:0 0;border:1px solid var(--b);color:var(--t)}.btn-sm{padding:8px 16px;width:auto;font-size:.9rem}.hidden{display:none!important}.dashboard{display:none}.header{background:var(--c);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:12px}.logo{font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--p),var(--s));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.menu{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px;overflow-x:auto}.menu-btn{padding:10px 16px;background:0 0;border:none;color:var(--m);cursor:pointer;border-radius:8px;font-size:.9rem;white-space:nowrap}.menu-btn:hover,.menu-btn.active{background:var(--c);color:var(--t)}.user-menu{display:flex;align-items:center;gap:12px;cursor:pointer;padding:8px 16px;background:var(--bg);border-radius:8px}.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-weight:600}.container{max-width:1400px;margin:0 auto;padding:24px}.page{display:none}.page.active{display:block;animation:fadeIn .3s}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.page-header{margin-bottom:24px}.page-header h2{font-size:1.6rem;margin-bottom:4px}.page-header p{color:var(--m)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}.stat-card{background:var(--c);border-radius:16px;padding:20px;border:1px solid var(--b)}.stat-card .label{color:var(--m);font-size:.85rem;margin-bottom:8px}.stat-card .value{font-size:2rem;font-weight:700}.stat-card .change{font-size:.8rem;margin-top:8px}.stat-card .change.positive{color:var(--g)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}.card{background:var(--c);border-radius:16px;padding:24px;border:1px solid var(--b)}.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.card-header h3{font-size:1.1rem;display:flex;align-items:center;gap:8px}.badge{padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}.badge-g{background:rgba(16,185,129,.2);color:var(--g)}.badge-w{background:rgba(245,158,11,.2);color:var(--w)}.badge-r{background:rgba(239,68,68,.2);color:var(--r)}.badge-p{background:rgba(102,126,234,.2);color:var(--p)}.list{max-height:280px;overflow-y:auto}.list-item{padding:14px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}.list-item:last-child{border-bottom:0}.list-item .info{flex:1}.list-item .name{font-weight:600;margin-bottom:2px}.list-item .meta{font-size:.85rem;color:var(--m)}.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}.quick-action{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all .2s}.quick-action:hover{border-color:var(--p);transform:translateY(-2px)}.quick-action .icon{font-size:2rem;margin-bottom:8px}.quick-action .label{font-size:.9rem;color:var(--m)}.form-row{grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:768px){.header{flex-direction:column}.menu{width:100%}.grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}.toast{position:fixed;bottom:24px;right:24px;background:var(--c);padding:16px 24px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:none;z-index:1000;border:1px solid var(--b)}.toast.show{display:block}
+  </style>
+</head>
+<body>
+<div class="auth-container" id="authView">
+  <div class="auth-card">
+    <h1>🤖 AI Suite for SMBs</h1>
+    <p class="subtitle">All-in-One Business Platform</p>
+    <div class="industry-select" id="industrySelect">
+      <button class="industry-btn" data-industry="plumber">🔧 Plumber</button>
+      <button class="industry-btn" data-industry="dentist">🦷 Dentist</button>
+      <button class="industry-btn" data-industry="lawyer">⚖️ Lawyer</button>
+      <button class="industry-btn" data-industry="realestate">🏠 Real Estate</button>
+      <button class="industry-btn" data-industry="hotel">🏨 Hotel</button>
+      <button class="industry-btn" data-industry="restaurant">🍽️ Restaurant</button>
+      <button class="industry-btn" data-industry="salon">💇 Salon</button>
+      <button class="industry-btn" data-industry="gym">💪 Gym</button>
+      <button class="industry-btn" data-industry="other">📦 Other</button>
+    </div>
+    <form id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@business.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+    <form id="registerForm" class="hidden">
+      <div class="form-group"><label>Business Name</label><input type="text" id="regBusiness" placeholder="Your Business Name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@business.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="••••••••"></div>
+      <div class="form-group"><label>Industry</label>
+        <select id="regIndustry">
+          <option value="plumber">Plumber</option>
+          <option value="dentist">Dentist</option>
+          <option value="lawyer">Lawyer</option>
+          <option value="realestate">Real Estate</option>
+          <option value="hotel">Hotel</option>
+          <option value="restaurant">Restaurant</option>
+          <option value="salon">Salon</option>
+          <option value="gym">Gym</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Create Business Account</button>
+    </form>
+    <div class="toggle-link"><span id="toggleText">Already have an account?</span> <a onclick="toggleAuth()"><span id="toggleLink">Sign in</span></a></div>
+  </div>
+</div>
+
+<div class="dashboard" id="dashboardView">
+  <header class="header">
+    <div class="logo" id="logo">AI Suite</div>
+    <div class="menu">
+      <button class="menu-btn active" onclick="showPage('overview')">📊 Overview</button>
+      <button class="menu-btn" onclick="showPage('receptionist')">🤖 AI Receptionist</button>
+      <button class="menu-btn" onclick="showPage('scheduling')">📅 Scheduling</button>
+      <button class="menu-btn" onclick="showPage('crm')">👥 CRM</button>
+      <button class="menu-btn" onclick="showPage('billing')">💳 Billing</button>
+      <button class="menu-btn" onclick="showPage('analytics')">📈 Analytics</button>
+    </div>
+    <div class="user-menu" onclick="logout()">
+      <div class="user-avatar" id="userAvatar">B</div>
+      <span id="userName">Business</span>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="page active" id="overview">
+      <div class="page-header"><h2>Dashboard</h2><p>Your business at a glance</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">📞 Calls Today</div><div class="value" id="statCalls">24</div><div class="change positive">+12% vs yesterday</div></div>
+        <div class="stat-card"><div class="label">📅 Appointments</div><div class="value" id="statAppts">18</div><div class="change positive">+8% vs yesterday</div></div>
+        <div class="stat-card"><div class="label">💰 Revenue (MTD)</div><div class="value" id="statRevenue">$12,450</div><div class="change positive">+23% vs last month</div></div>
+        <div class="stat-card"><div class="label">⭐ Satisfaction</div><div class="value">4.8/5</div><div class="change positive">From 24 reviews</div></div>
+      </div>
+      <div class="quick-actions">
+        <div class="quick-action" onclick="showPage('receptionist')"><div class="icon">🤖</div><div class="label">AI Receptionist</div></div>
+        <div class="quick-action" onclick="showPage('scheduling')"><div class="icon">📅</div><div class="label">New Appointment</div></div>
+        <div class="quick-action" onclick="showPage('crm')"><div class="icon">👤</div><div class="label">Add Customer</div></div>
+        <div class="quick-action" onclick="showPage('billing')"><div class="icon">🧾</div><div class="label">Create Invoice</div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="card-header"><h3>📞 Recent Calls</h3><span class="badge badge-p">AI Handled</span></div><div class="list" id="callsList"></div></div>
+        <div class="card"><div class="card-header"><h3>📅 Today's Schedule</h3><span class="badge badge-g">8 Booked</span></div><div class="list" id="scheduleList"></div></div>
+      </div>
+    </div>
+    
+    <div class="page" id="receptionist">
+      <div class="page-header"><h2>🤖 AI Receptionist</h2><p>24/7 AI-powered customer service</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Total Calls</div><div class="value">156</div></div>
+        <div class="stat-card"><div class="label">AI Handled</div><div class="value">134</div><div class="change positive">86%</div></div>
+        <div class="stat-card"><div class="label">Missed</div><div class="value">22</div></div>
+        <div class="stat-card"><div class="label">Avg Response</div><div class="value">&lt;2s</div></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header"><h3>💬 Chat with AI</h3></div>
+          <div id="aiChat" style="height:200px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:16px;margin-bottom:16px">
+            <div style="background:var(--c);padding:12px;border-radius:12px;margin-bottom:12px;max-width:80%">Hello! I'm your AI Receptionist. How can I help you today?</div>
+          </div>
+          <div style="display:flex;gap:8px"><input type="text" id="aiInput" placeholder="Type your message..." style="flex:1;padding:12px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)"><button class="btn btn-sm" style="width:auto" onclick="sendAI()">Send</button></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>⚙️ AI Settings</h3></div>
+          <div class="form-group"><label>Business Hours</label><select><option>24/7</option><option>9AM - 6PM</option></select></div>
+          <div class="form-group"><label>Greeting</label><textarea style="height:80px">Hello! Thanks for calling [Business]. How can I help?</textarea></div>
+          <div class="form-group"><label><input type="checkbox" checked> Enable call routing</label></div>
+          <button class="btn" onclick="showToast('Settings saved!')">Save Settings</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="page" id="scheduling">
+      <div class="page-header"><h2>📅 Smart Scheduling</h2><p>AI-powered appointment management</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">This Week</div><div class="value">42</div></div>
+        <div class="stat-card"><div class="label">Confirmed</div><div class="value">38</div></div>
+        <div class="stat-card"><div class="label">Pending</div><div class="value">4</div></div>
+        <div class="stat-card"><div class="label">No-shows</div><div class="value">2</div></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header"><h3>➕ New Appointment</h3></div>
+          <div class="form-group"><label>Customer</label><input type="text" id="apptCustomer" placeholder="Customer name"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Date</label><input type="date" id="apptDate"></div>
+            <div class="form-group"><label>Time</label><input type="time" id="apptTime"></div>
+          </div>
+          <div class="form-group"><label>Service</label><select><option>Consultation</option><option>Service Call</option><option>Follow-up</option></select></div>
+          <button class="btn" onclick="addAppointment()">Schedule</button>
+        </div>
+        <div class="card"><div class="card-header"><h3>📋 Appointments</h3></div><div class="list" id="apptList"></div></div>
+      </div>
+    </div>
+    
+    <div class="page" id="crm">
+      <div class="page-header"><h2>👥 CRM</h2><p>Customer relationship management</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Total Customers</div><div class="value">248</div></div>
+        <div class="stat-card"><div class="label">New This Month</div><div class="value">34</div></div>
+        <div class="stat-card"><div class="label">Active</div><div class="value">186</div></div>
+        <div class="stat-card"><div class="label">At Risk</div><div class="value">12</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>👥 Customers</h3><button class="btn btn-sm" style="width:auto" onclick="addCustomer()">➕ Add</button></div>
+        <div class="list" id="crmList"></div>
+      </div>
+    </div>
+    
+    <div class="page" id="billing">
+      <div class="page-header"><h2>💳 Billing & Invoicing</h2><p>Automated invoicing and payments</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Outstanding</div><div class="value">$4,250</div></div>
+        <div class="stat-card"><div class="label">Paid This Month</div><div class="value">$8,200</div></div>
+        <div class="stat-card"><div class="label">Overdue</div><div class="value">$850</div></div>
+        <div class="stat-card"><div class="label">Subscriptions</div><div class="value">42</div></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header"><h3>🧾 Create Invoice</h3></div>
+          <div class="form-group"><label>Customer</label><select><option>John Smith</option><option>Jane Doe</option></select></div>
+          <div class="form-group"><label>Amount</label><input type="number" placeholder="$0.00"></div>
+          <div class="form-group"><label>Due Date</label><input type="date"></div>
+          <button class="btn" onclick="showToast('Invoice created!')">Create Invoice</button>
+        </div>
+        <div class="card"><div class="card-header"><h3>📋 Invoices</h3></div><div class="list" id="invoiceList"></div></div>
+      </div>
+    </div>
+    
+    <div class="page" id="analytics">
+      <div class="page-header"><h2>📈 Analytics</h2><p>AI-powered business insights</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Revenue Growth</div><div class="value">+23%</div><div class="change positive">vs last month</div></div>
+        <div class="stat-card"><div class="label">Customer Retention</div><div class="value">92%</div><div class="change positive">+5%</div></div>
+        <div class="stat-card"><div class="label">Avg Deal Size</div><div class="value">$385</div><div class="change positive">+12%</div></div>
+        <div class="stat-card"><div class="label">Conversion Rate</div><div class="value">34%</div><div class="change positive">+8%</div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="card-header"><h3>📊 Revenue Trend</h3></div>
+          <div style="height:150px;display:flex;align-items:flex-end;gap:8px;padding:20px 0">
+            <div style="flex:1;height:60%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+            <div style="flex:1;height:75%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+            <div style="flex:1;height:45%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+            <div style="flex:1;height:90%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+            <div style="flex:1;height:80%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+            <div style="flex:1;height:100%;background:linear-gradient(to top,var(--p),var(--s));border-radius:4px 4px 0 0"></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><h3>🎯 Lead Sources</h3></div>
+          <div class="list">
+            <div class="list-item"><div class="info"><div class="name">Website</div><div class="meta">45% of leads</div></div><span class="badge badge-p">45</span></div>
+            <div class="list-item"><div class="info"><div class="name">Referral</div><div class="meta">30% of leads</div></div><span class="badge badge-g">30</span></div>
+            <div class="list-item"><div class="info"><div class="name">Google</div><div class="meta">15% of leads</div></div><span class="badge badge-w">15</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const INDUSTRIES={plumber:{icon:'🔧',name:'Plumber',services:['Pipe Repair','Drain Cleaning','Water Heater','Emergency Service']},dentist:{icon:'🦷',name:'Dentist',services:['Checkup','Cleaning','Whitening','Crown']},lawyer:{icon:'⚖️',name:'Lawyer',services:['Consultation','Contract Review','Litigation','Estate Planning']},realestate:{icon:'🏠',name:'Real Estate',services:['Buying','Selling','Renting','Appraisal']},hotel:{icon:'🏨',name:'Hotel',services:['Check-in','Room Service','Booking','Events']},restaurant:{icon:'🍽️',name:'Restaurant',services:['Reservation','Catering','Delivery','Events']},salon:{icon:'💇',name:'Salon',services:['Haircut','Coloring','Styling','Spa']},gym:{icon:'💪',name:'Gym',services:['Membership','Personal Training','Classes','Nutrition']},other:{icon:'📦',name:'Other',services:['General Service']}};
+
+let currentUser=JSON.parse(localStorage.getItem('smb_user')||'null');
+let data=JSON.parse(localStorage.getItem('smb_data')||'{"calls":[],"appointments":[],"customers":[],"invoices":[]}');
+
+function save(){localStorage.setItem('smb_data',JSON.stringify(data));localStorage.setItem('smb_user',JSON.stringify(currentUser))}
+function toggleAuth(){document.getElementById('loginForm').classList.toggle('hidden');document.getElementById('registerForm').classList.toggle('hidden');const t=document.getElementById('toggleText');t.textContent=document.getElementById('loginForm').classList.contains('hidden')?'Need an account?':'Already have an account?'}
+
+document.getElementById('loginForm').onsubmit=(e)=>{e.preventDefault();if(document.getElementById('loginEmail').value){currentUser={email:document.getElementById('loginEmail').value,business:'My Business',industry:'other'};save();showDashboard()}else{showToast('Please register first')}};
+document.getElementById('registerForm').onsubmit=(e)=>{e.preventDefault();currentUser={email:document.getElementById('regEmail').value,business:document.getElementById('regBusiness').value,industry:document.getElementById('regIndustry').value};save();showDashboard();showToast('Welcome! Account created.')};
+
+function logout(){currentUser=null;localStorage.removeItem('smb_user');location.reload()}
+function showDashboard(){document.getElementById('authView').style.display='none';document.getElementById('dashboardView').style.display='block';document.getElementById('logo').textContent=currentUser?.business||'AI Suite';document.getElementById('userName').textContent=currentUser?.business||'Business';document.getElementById('userAvatar').textContent=(currentUser?.business||'B')[0].toUpperCase();loadData()}
+
+function loadData(){
+  if(!data.calls.length){data.calls=[{name:'John Smith',phone:'+1 555-0101',time:'10:30 AM',status:'AI'},{name:'Jane Doe',phone:'+1 555-0102',time:'11:00 AM',status:'Missed'},{name:'Mike Johnson',phone:'+1 555-0103',time:'11:30 AM',status:'AI'},{name:'Sarah Wilson',phone:'+1 555-0104',time:'12:00 PM',status:'AI'}]}
+  if(!data.appointments.length){data.appointments=[{customer:'John Smith',date:'2026-03-12',time:'10:00 AM',service:'Consultation',status:'Confirmed'},{customer:'Jane Doe',date:'2026-03-12',time:'11:30 AM',service:'Service Call',status:'Pending'},{customer:'Mike Johnson',date:'2026-03-12',time:'2:00 PM',service:'Follow-up',status:'Confirmed'},{customer:'Sarah Wilson',date:'2026-03-13',time:'9:00 AM',service:'Consultation',status:'Confirmed'}]}
+  if(!data.customers.length){data.customers=[{name:'John Smith',email:'john@email.com',phone:'+1 555-0101',status:'Active',value:'$2,500'},{name:'Jane Doe',email:'jane@email.com',phone:'+1 555-0102',status:'Active',value:'$1,800'},{name:'Mike Johnson',email:'mike@email.com',phone:'+1 555-0103',status:'Active',value:'$3,200'},{name:'Sarah Wilson',email:'sarah@email.com',phone:'+1 555-0104',status:'At Risk',value:'-$850'}]}
+  if(!data.invoices.length){data.invoices=[{customer:'John Smith',amount:'$450',date:'2026-03-10',status:'Paid'},{customer:'Jane Doe',amount:'$280',date:'2026-03-08',status:'Paid'},{customer:'Mike Johnson',amount:'$620',date:'2026-03-05',status:'Pending'},{customer:'Sarah Wilson',amount:'$850',date:'2026-02-28',status:'Overdue'}]}
+  save();
+  
+  document.getElementById('callsList').innerHTML=data.calls.slice(0,5).map(c=>`<div class="list-item"><div class="info"><div class="name">${c.name}</div><div class="meta">${c.phone} • ${c.time}</div></div><span class="badge ${c.status==='AI'?'badge-g':'badge-r'}">${c.status}</span></div>`).join('');
+  document.getElementById('scheduleList').innerHTML=data.appointments.slice(0,5).map(a=>`<div class="list-item"><div class="info"><div class="name">${a.customer}</div><div class="meta">${a.date} at ${a.time}</div></div><span class="badge ${a.status==='Confirmed'?'badge-g':'badge-w'}">${a.status}</span></div>`).join('');
+  document.getElementById('crmList').innerHTML=data.customers.slice(0,6).map(c=>`<div class="list-item"><div class="info"><div class="name">${c.name}</div><div class="meta">${c.email} • ${c.value}</div></div><span class="badge ${c.status==='Active'?'badge-g':'badge-r'}">${c.status}</span></div>`).join('');
+  document.getElementById('invoiceList').innerHTML=data.invoices.slice(0,5).map(i=>`<div class="list-item"><div class="info"><div class="name">${i.customer}</div><div class="meta">${i.amount} • ${i.date}</div></div><span class="badge ${i.status==='Paid'?'badge-g':i.status==='Pending'?'badge-w':'badge-r'}">${i.status}</span></div>`).join('');
+  document.getElementById('apptList').innerHTML=data.appointments.map(a=>`<div class="list-item"><div class="info"><div class="name">${a.customer}</div><div class="meta">${a.service} • ${a.time}</div></div><span class="badge ${a.status==='Confirmed'?'badge-g':'badge-w'}">${a.status}</span></div>`).join('');
+}
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('.menu-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function addAppointment(){
+  const customer=document.getElementById('apptCustomer').value;
+  if(!customer)return showToast('Enter customer name');
+  data.appointments.push({customer,date:document.getElementById('apptDate').value||'2026-03-12',time:document.getElementById('apptTime').value||'12:00',service:'Service',status:'Pending'});
+  save();loadData();showToast('Appointment scheduled!');
+ document.getElementById('apptCustomer').value='';
+}
+
+function addCustomer(){
+  const name=prompt('Customer name:');
+  if(name){data.customers.push({name,email:name.toLowerCase().replace(' ','@')+'@email.com',phone:'+1 555-0000',status:'Active',value:'$0'});save();loadData();showToast('Customer added!')}}
+function sendAI(){
+  const input=document.getElementById('aiInput').value;
+  if(!input)return;
+  const chat=document.getElementById('aiChat');
+  chat.innerHTML+=`<div style="background:var(--p);padding:12px;border-radius:12px;margin-bottom:12px;max-width:80%;margin-left:auto">${input}</div>`;
+  const responses=['I can help with that! Let me schedule an appointment for you.','Sure! I\'ll route you to the right department.','I understand. Would you like me to book a consultation?','No problem! Our team will contact you shortly.'];
+  setTimeout(()=>{chat.innerHTML+=`<div style="background:var(--c);padding:12px;border-radius:12px;margin-bottom:12px;max-width:80%">${responses[Math.floor(Math.random()*responses.length)]}</div>`;chat.scrollTop=chat.scrollHeight},500);
+  chat.scrollTop=chat.scrollHeight;
+  document.getElementById('aiInput').value='';
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+document.querySelectorAll('.industry-btn').forEach(btn=>{btn.onclick=()=>{document.querySelectorAll('.industry-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('regIndustry').value=btn.dataset.industry}});
+if(currentUser)showDashboard();
+</script>
+</body>
+</html>
